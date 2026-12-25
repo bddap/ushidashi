@@ -1,5 +1,4 @@
 [target.arm-unknown-linux-gnueabihf]
-# dockerfile = "pibuild.dockerfile"
 pre-build = [
   "dpkg --add-architecture $CROSS_DEB_ARCH", 
   "apt-get update",
