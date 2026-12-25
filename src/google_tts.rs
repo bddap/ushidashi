@@ -52,7 +52,6 @@ impl TtsClient {
         }
     }
 
-    // Adding a new input_type parameter to support sending SSML
     pub async fn synthesize(&self, input: Input) -> anyhow::Result<Vec<u8>> {
         let url = format!(
             "https://texttospeech.googleapis.com/v1/text:synthesize?key={}",

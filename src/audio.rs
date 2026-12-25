@@ -16,7 +16,6 @@ fn to_wav(audio_data_f32: Vec<f32>, config: &cpal::StreamConfig) -> Vec<u8> {
         .map(|sample| (sample * i16::MAX as f32) as i16)
         .collect();
 
-    // Compress the audio data to WAV
     let spec = WavSpec {
         channels: config.channels,
         sample_rate: config.sample_rate.0,
