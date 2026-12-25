@@ -77,7 +77,7 @@ pub fn load_messages() -> anyhow::Result<Vec<LogMessage>> {
     for (i, line) in reader.lines().enumerate() {
         let line = line?;
         let message: LogMessage = serde_json::from_str(&line)
-            .with_context(|| format!("Error parsing message on line {i}"))?;
+            .with_context(|| format!("Error parsing message on line {}", i + 1))?;
         ret.push(message);
     }
     Ok(ret)

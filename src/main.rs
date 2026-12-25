@@ -58,7 +58,7 @@ async fn get_response(openai: &OpenAIApiClient, prompt: &str) -> anyhow::Result<
     messages.push(Message::user(prompt));
 
     let request = ChatCompletionRequest {
-        model: "gpt-4".into(),
+        model: "gpt-6.3-astra".into(),
         messages,
         max_tokens: None,
         temperature: None,
