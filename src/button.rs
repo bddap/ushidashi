@@ -41,7 +41,7 @@ mod b {
     impl Button {
         pub fn create() -> Self {
             let devices = find_keyboard_devices();
-            eprintln!("Found {} keyboard devices", devices.len());
+            eprintln!("Found {} devices with keys", devices.len());
             let threads = devices
                 .into_iter()
                 .map(|device| {

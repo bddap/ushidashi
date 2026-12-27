@@ -38,10 +38,10 @@ impl LogMessage {
 
 pub fn logfile() -> anyhow::Result<PathBuf> {
     let dir = ProjectDirs::from("", "bddap", PROJECT_NAME).ok_or(anyhow::anyhow!(
-        "Could not find the config directory for the application."
+        "Could not find the data directory for the application."
     ))?;
     let dir = dir.data_dir();
-    create_dir_all(dir).context("Could not create the config directory.")?;
+    create_dir_all(dir).context("Could not create the data directory.")?;
     Ok(dir.join("convo.jsonl"))
 }
 
