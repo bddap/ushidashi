@@ -133,14 +133,14 @@ impl OpenAIApiClient {
     }
 
     pub async fn transcribe_audio(&self, audio_data: &[u8]) -> anyhow::Result<String> {
-        let model = "whisper-1";
+        let model = "gpt-transcribe";
         let language = "en";
         let url = "https://api.openai.com/v1/audio/transcriptions";
         let part = multipart::Part::bytes(audio_data.to_vec()).file_name("audio.wav");
         let form = multipart::Form::new()
             .part("file", part)
             .text("model", model.to_string())
-            .text("language", language);
+            .text("languages[]", language);
 
         let res = self
             .client
